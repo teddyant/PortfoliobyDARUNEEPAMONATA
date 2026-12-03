@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume — Darunee Pamonata</title>
+<meta name="description" content="เรซูเม่ ดารุณี ปะโมนะตา (แอ๊นท์) · Digital Marketing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#F4A6C8; --pink2:#F7C3DA; --lime:#CDE58A; --blue:#BCD7EE; --cream:#FBF6E6; --paper:#FFFDF5;
+  --ink:#1F1B18; --t2:#4A4540; --t3:#7C766E;
+  --line:1.5px solid var(--ink);
+  --ff-d:'Instrument Serif',Georgia,serif;
+  --ff-m:'IBM Plex Mono','IBM Plex Sans Thai',ui-monospace,monospace;
+  --ff-b:'IBM Plex Sans Thai','IBM Plex Mono',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--blue);color:var(--ink);font-family:var(--ff-b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{white-space:nowrap}
+p,li{text-wrap:pretty}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:var(--lime);border-bottom:var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 32px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-m);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:9px 20px;border:var(--line);border-radius:99px;background:var(--paper);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pill:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.pill.pink{background:var(--pink)}
+.note{max-width:900px;margin:22px auto 0;padding:12px 18px;border:1.5px dashed var(--ink);border-radius:14px;background:var(--paper);font-size:.85rem;line-height:1.7}
+.note b{background:var(--lime);padding:0 6px;border-radius:4px}
+
+/* sheet */
+.sheet{max-width:900px;margin:22px auto 60px;background:var(--cream);border:var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.head{background:var(--pink);border-bottom:var(--line);padding:44px 48px 36px;position:relative}
+.head h1{font-family:var(--ff-d);font-weight:400;font-size:clamp(3.2rem,8vw,5.4rem);line-height:.82;letter-spacing:-.03em}
+.head h1 i{display:block}
+.head .th{font-family:var(--ff-m);font-size:.9rem;margin:18px 0 12px}
+.role{display:inline-block;font-family:var(--ff-m);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;background:var(--lime);border:var(--line);border-radius:99px;padding:6px 14px}
+.contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.contacts a,.contacts span{font-family:var(--ff-m);font-size:.8rem;text-decoration:none;background:var(--paper);border:var(--line);border-radius:99px;padding:5px 14px}
+.star{position:absolute;right:40px;top:34px;width:58px;height:58px;fill:var(--lime);stroke:var(--ink);stroke-width:1.5}
+.star.s2{right:110px;top:96px;width:32px;height:32px;fill:var(--blue)}
+
+.body{display:grid;grid-template-columns:1.45fr 1fr}
+.main{padding:38px 40px 44px;border-right:var(--line)}
+.side{padding:38px 32px 44px;background:var(--paper)}
+h2{font-family:var(--ff-d);font-weight:400;font-size:2.1rem;line-height:1;margin-bottom:16px}
+h2 i{font-style:italic}
+section+section{margin-top:34px}
+.summary{font-size:.95rem;line-height:1.85;color:var(--t2)}
+.summary b{color:var(--ink);font-weight:600}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;border-left:1.5px dashed var(--ink)}
+.job{position:relative;margin-bottom:24px}
+.job::before{content:'';position:absolute;left:-26px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--lime);border:var(--line)}
+.job:nth-child(2)::before{background:var(--pink)}
+.when{display:inline-block;font-family:var(--ff-m);font-size:.72rem;font-weight:500;letter-spacing:.06em;background:var(--blue);border:var(--line);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.job h3{font-family:var(--ff-b);font-size:1.05rem;font-weight:600;line-height:1.35}
+.job .co{font-family:var(--ff-m);font-size:.8rem;color:var(--t3);margin-bottom:8px}
+.job ul{padding-left:18px;font-size:.88rem;line-height:1.75;color:var(--t2)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proj a{display:block;text-decoration:none;border:var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);transition:.3s var(--ease)}
+.proj a:hover{background:var(--lime);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.proj b{display:block;font-family:var(--ff-d);font-weight:400;font-size:1.2rem;line-height:1.1}
+.proj span{font-size:.74rem;color:var(--t3)}
+
+/* side blocks */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--ff-m);font-size:.74rem;border:1px solid var(--ink);border-radius:99px;padding:3px 11px;background:var(--cream)}
+.chip.l{background:var(--lime)}.chip.p{background:var(--pink2)}.chip.b{background:var(--blue)}
+.skill{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-bottom:12px}
+.skill i{grid-row:span 2;font-family:var(--ff-d);font-size:1.7rem;line-height:1}
+.skill b{font-family:var(--ff-m);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.skill span{font-size:.82rem;color:var(--t2);line-height:1.55}
+.todo{display:block;border:1.5px dashed var(--t3);border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--t3);background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(244,166,200,.12) 8px 16px)}
+.todo b{color:var(--ink);font-weight:600}
+.when.todo-in{background:transparent;border-style:dashed;color:var(--t3)}
+
+.foot{border-top:var(--line);background:var(--lime);padding:14px 32px;font-family:var(--ff-m);font-size:.74rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  .bar{padding:10px 16px}
+  .note{margin:16px 16px 0}
+  .sheet{margin:16px 16px 40px;border-radius:18px}
+  .head{padding:34px 20px 28px}
+  .star{right:16px;top:18px;width:40px;height:40px}.star.s2{display:none}
+  .body{grid-template-columns:1fr}
+  .main{border-right:0;border-bottom:var(--line);padding:30px 20px}
+  .side{padding:30px 20px}
+  .proj{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  .bar,.note{display:none}
+  .sheet{margin:0;box-shadow:none;max-width:none;border-radius:0}
+  .todo{display:none}
+  .proj a{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html" class="pill">← กลับพอร์ต</a>
+  <button class="pill pink" onclick="print()">พิมพ์ / บันทึก PDF</button>
+</div>
+
+<div class="note">
+  ✦ <b>ตัวอย่างหน้าเรซูเม่</b> — ช่องที่มี<span class="w">ขีดประ</span>คือข้อมูลที่ยังขาด <span class="w">ส่งข้อมูลมาแล้วจะเติมให้</span> (ช่องขีดประจะไม่แสดงตอนพิมพ์)
+</div>
+
+<article class="sheet">
+  <header class="head">
+    <svg class="star" viewBox="0 0 52 52"><path d="M26 1C28 17 35 24 51 26 35 28 28 35 26 51 24 35 17 28 1 26 17 24 24 17 26 1Z"/></svg>
+    <svg class="star s2" viewBox="0 0 52 52"><path d="M26 1C28 17 35 24 51 26 35 28 28 35 26 51 24 35 17 28 1 26 17 24 24 17 26 1Z"/></svg>
+    <h1>darunee<i>pamonata</i></h1>
+    <p class="th">ดารุณี ปะโมนะตา (แอ๊นท์)</p>
+    <span class="role">Digital Marketing</span>
+    <div class="contacts">
+      <a href="tel:0611293757">📞 061-129-3757</a>
+      <a href="mailto:darunee.pamo@hotmail.com">✉️ darunee.pamo@hotmail.com</a>
+      <span>💬 LINE 0611293757</span>
+      <a href="index.html">✦ Portfolio</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="main">
+      <section>
+        <h2>about <i>me</i></h2>
+        <p class="summary"><span class="w">Digital Marketing</span> <span class="w">ที่ชอบเปลี่ยน</span><span class="w">ปัญหาในงานจริง</span> <span class="w">ให้เป็นระบบ</span><span class="w">ที่ใช้ได้จริง</span> <span class="w">ใช้ <b>AI</b></span> <span class="w">เป็นผู้ช่วย</span><span class="w">ออกแบบและพัฒนา</span> <span class="w">Dashboard</span> <span class="w">ฟอร์ม</span> <span class="w">และเครื่องมือการตลาด</span> <span class="w">ให้ทีมทำงานได้เร็วขึ้น</span> <span class="w">และเห็นข้อมูลชัดขึ้น</span></p>
+      </section>
+
+      <section>
+        <h2>career <i>journey</i></h2>
+        <div class="tl">
+          <div class="job">
+            <span class="when todo-in">[เดือน/ปี] – ปัจจุบัน</span>
+            <h3>Digital Marketing</h3>
+            <p class="co">บริษัท ซินด้า (ประเทศไทย) จำกัด</p>
+            <ul>
+              <li><span class="w">ดูแลเพจ</span> <span class="w">Facebook / Instagram</span> <span class="w">และ TikTok</span> <span class="w">วางแผนคอนเทนต์</span><span class="w">และแคมเปญ</span></li>
+              <li><span class="w">วางแผน</span> <span class="w">SEO / Website</span> <span class="w">และโฆษณา</span> <span class="w">Google Ads</span></li>
+              <li><span class="w">ดูแล LINE OA</span> <span class="w">Marketplace</span> <span class="w">และโปรโมชั่น</span><span class="w">ร่วมกับห้าง</span></li>
+              <li><span class="w">สร้าง Marketing Hub</span> <span class="w">และ Product Hub</span> <span class="w">ให้ทีมใช้งาน</span></li>
+            </ul>
+            <span class="todo" style="margin-top:8px">✎ <b>ร่าง</b> — <span class="w">ช่วยเช็กว่าหน้าที่ตรงกับงานจริงไหม</span> <span class="w">เพิ่ม/ลดได้</span></span>
+          </div>
+          <div class="job">
+            <span class="when todo-in">[ปี] – [ปี]</span>
+            <h3>Secretary &amp; Coordinating Assistant</h3>
+            <p class="co">Inspiration Design Co., Ltd. (Nineties Design)</p>
+            <ul>
+              <li><span class="w">ดูแลงาน Admin</span> <span class="w">HR</span> <span class="w">และประสานงาน</span><span class="w">ระหว่างทีม</span></li>
+              <li><span class="w">ดูแล KOL / Influencer</span> <span class="w">ตั้งแต่รับสมัคร</span> <span class="w">จนติดตามผล</span></li>
+              <li><span class="w">ดูแลงาน VM</span> <span class="w">และ Content</span></li>
+              <li><span class="w">พัฒนาระบบ</span> <span class="w">Supplier Portal</span> <span class="w">Sales Dashboard</span> <span class="w">Creator Dashboard</span> <span class="w">และฟอร์มต่าง&nbsp;ๆ</span> <span class="w">ด้วย AI</span></li>
+            </ul>
+          </div>
+          <div class="job">
+            <span class="todo">+ <b>มีที่ทำงานก่อนหน้านี้อีกไหม?</b> <span class="w">ส่งชื่อบริษัท</span> <span class="w">ตำแหน่ง ช่วงปี</span> <span class="w">มาเพิ่มได้</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>selected <i>projects</i></h2>
+        <div class="proj">
+          <a href="07_Digital%20marketing.html"><b>Marketing Hub</b><span>Workspace ทีม Digital Marketing</span></a>
+          <a href="09_ProductHub.html"><b>Product Hub</b><span>คลังข้อมูลสินค้าและสื่อหน้าร้าน</span></a>
+          <a href="02_SalesDashboard.html"><b>Sales Dashboard</b><span>ยอดขายรายสาขาจาก ZORT</span></a>
+          <a href="05_CreatorDashboard.html"><b>Creator Dashboard</b><span>Engagement และ OKR ของ Creator</span></a>
+          <a href="01_SupplierPortal.html"><b>Supplier Portal</b><span>ฟอร์มซัพพลายเออร์ + Admin</span></a>
+          <a href="03_ContentManager.html"><b>Content Manager</b><span>วางแผนและติดตามคอนเทนต์</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section>
+        <h2>skills</h2>
+        <div class="skill"><i>01</i><b>Digital Marketing</b><span><span class="w">Social Media</span> <span class="w">Ads</span> <span class="w">SEO</span> <span class="w">LINE OA</span> <span class="w">Marketplace</span></span></div>
+        <div class="skill"><i>02</i><b>Data &amp; Dashboard</b><span><span class="w">สรุปยอดขาย</span> <span class="w">Engagement</span> <span class="w">และ KPI</span> <span class="w">ให้อ่านง่าย</span></span></div>
+        <div class="skill"><i>03</i><b>KOL / Creator</b><span><span class="w">รับสมัคร</span> <span class="w">โปรไฟล์</span> <span class="w">และติดตามผล</span></span></div>
+        <div class="skill"><i>04</i><b>Systems &amp; AI</b><span><span class="w">สร้างฟอร์ม</span> <span class="w">ฐานข้อมูล</span> <span class="w">และระบบหลังบ้าน</span> <span class="w">ด้วย AI</span></span></div>
+      </section>
+
+      <section>
+        <h2>tools</h2>
+        <div class="chips">
+          <span class="chip l">AI Tools</span><span class="chip p">Meta Business</span><span class="chip b">Google Ads</span><span class="chip l">LINE OA</span><span class="chip p">TikTok</span><span class="chip b">Shopee / Lazada</span>
+        </div>
+        <span class="todo" style="margin-top:10px">+ <b>เพิ่มโปรแกรม</b> <span class="w">เช่น Canva</span> <span class="w">CapCut</span> <span class="w">Excel</span> <span class="w">Figma</span></span>
+      </section>
+
+      <section>
+        <h2>education</h2>
+        <span class="todo"><b>[มหาวิทยาลัย]</b><br><span class="w">[คณะ / สาขา]</span> · <span class="w">[ปีที่จบ]</span></span>
+      </section>
+
+      <section>
+        <h2>certificates</h2>
+        <span class="todo">+ <b>คอร์ส / ใบรับรอง</b> <span class="w">เช่น Google Ads</span> <span class="w">Meta Blueprint</span> <span class="w">(ถ้ามี)</span></span>
+      </section>
+
+      <section>
+        <h2>languages</h2>
+        <div class="chips"><span class="chip l">ไทย · ภาษาแม่</span></div>
+        <span class="todo" style="margin-top:10px">+ <b>อังกฤษ / ภาษาอื่น</b> <span class="w">ระดับไหน</span></span>
+      </section>
+    </aside>
+  </div>
+
+  <div class="foot"><span>darunee pamonata · resume</span><span>ดูผลงานทั้งหมดที่ Portfolio</span></div>
+</article>
+
+</body>
+</html>
