@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แอ๊นท์ — Darunee Pamonata · AI Work Portfolio</title>
+<meta name="description" content="รวมผลงานระบบ Dashboard และเครื่องมือการตลาดที่พัฒนาด้วย AI โดย ดารุณี ปะโมนะตา (แอ๊นท์)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3B2A1F; --ink2:#4A3426; --ink3:#5E4433;
+  --cream:#FFF6EC; --paper:#FFFDF9; --sand:#EFD9C4;
+  --gold:#F5BFA2; --gold2:#C2602C; --sky:#EEF2D9; --sky2:#6E7E36; --rose:#F5BFA2; --sage:#C9D39A;
+  --t1:#3B2A1F; --t2:#5A4232; --t3:#86705E;
+  --ff-k:'Bricolage Grotesque','Noto Sans Thai',system-ui,sans-serif;
+  --ff-m:'Space Mono',ui-monospace,Menlo,monospace;
+  --ff-h:'Fraunces',Georgia,serif;
+  --ff-b:'Noto Sans Thai',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--t1);font-family:var(--ff-b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--rose);color:var(--ink)}
+
+/* ───── NAV ───── */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 20px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:99px;box-shadow:0 10px 30px rgba(110,80,50,.15);width:max-content;max-width:calc(100% - 32px)}
+.logo{font-family:var(--ff-h);font-style:italic;font-weight:600;color:var(--gold2);text-decoration:none;font-size:1.05rem;margin-right:14px;white-space:nowrap}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--t2);text-decoration:none;font-size:.8rem;font-weight:500;padding:8px 14px;border-radius:99px;transition:.25s}
+.nav-links a:hover{color:var(--ink);background:rgba(201,168,130,.3)}
+.nav-cta{background:var(--ink);color:#fff!important;font-weight:700!important}
+.nav-cta:hover{background:var(--gold2)!important}
+
+/* ───── HERO ───── */
+.hero{position:relative;background:linear-gradient(135deg,#F6CDB3 0%,#FFF1E3 50%,#E9EECF 100%);color:var(--ink);overflow:hidden;padding:150px 52px 110px}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(600px 420px at 85% 25%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(520px 380px at 8% 95%,rgba(235,202,181,.6),transparent 70%),
+  radial-gradient(480px 340px at 5% 5%,rgba(236,221,201,.7),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+.hero-grid{position:relative;z-index:2;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sky2);background:rgba(255,255,255,.6);padding:7px 14px 7px 10px;border:1px solid rgba(255,255,255,.9);border-radius:99px;margin-bottom:28px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(150,170,120,.2);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(150,170,120,0)}}
+h1{font-family:var(--ff-h);font-weight:800;font-size:clamp(3rem,7vw,6.2rem);line-height:.92;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:400;background:linear-gradient(90deg,#C2602C,#EE9D6B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:block;animation:rise 1s var(--ease) both}
+h1 .ln:nth-child(2) span{animation-delay:.08s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.w{white-space:nowrap}
+p,.skill span{text-wrap:pretty}
+.role{margin:22px 0 18px;font-size:1rem;color:var(--t3)}
+.role b{color:var(--ink);font-weight:600}
+.lead{font-size:1.02rem;line-height:1.85;color:var(--t2);max-width:500px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-size:.88rem;font-weight:600;text-decoration:none;transition:.3s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-gold{background:var(--ink);color:#fff;box-shadow:0 10px 24px -8px rgba(62,46,35,.5)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(62,46,35,.18);color:var(--ink);background:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff}
+.stats{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(62,46,35,.12)}
+.stat b{display:block;font-family:var(--ff-h);font-size:2.1rem;font-weight:600;color:var(--ink);line-height:1}
+.stat span{font-size:.74rem;color:var(--t3);letter-spacing:.04em}
+
+/* 3D ring */
+.stage{position:relative;height:540px;perspective:1500px;perspective-origin:50% 40%;--rx:-20deg;--ry:0deg}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(-12deg) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s var(--ease)}
+.ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;animation:spin 32s linear infinite}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.panel{position:absolute;width:var(--pw,175px);left:calc(var(--pw,175px)/-2);top:var(--pt,-60px);transform-style:preserve-3d;
+  transform:rotateY(calc(var(--i)*40deg)) translateZ(var(--r,265px))}
+.face{border-radius:12px;overflow:hidden;background:#fff;position:relative;
+  box-shadow:0 22px 50px -12px rgba(110,80,50,.32),0 0 0 1px rgba(255,255,255,.95);
+  animation:face 32s linear infinite}
+@keyframes face{from{transform:rotateY(calc(var(--i)*-40deg)) rotateX(20deg)}to{transform:rotateY(calc(var(--i)*-40deg + 360deg)) rotateX(20deg)}}
+.face::before{content:'';display:block;height:12px;background:#fff;background-image:radial-gradient(circle at 9px 6px,#E5A68A 2.5px,transparent 3px),radial-gradient(circle at 18px 6px,#EBC98F 2.5px,transparent 3px),radial-gradient(circle at 27px 6px,#B9C9A0 2.5px,transparent 3px)}
+.face img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.face span{position:absolute;bottom:6px;left:6px;font-family:var(--ff-h);font-style:italic;font-size:.7rem;color:var(--ink);background:rgba(255,255,255,.88);padding:2px 9px;border-radius:99px}
+.sticker{position:absolute;z-index:5;bottom:10px;right:4%;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:14px;box-shadow:0 18px 40px rgba(110,80,50,.25);transform:rotate(4deg) translateZ(260px);font-size:.78rem;line-height:1.4}
+.sticker b{display:block;font-family:var(--ff-h);font-style:italic;font-size:1.1rem;color:var(--gold2)}
+.hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+
+/* 3D card tilt */
+.grid{perspective:1400px}
+.card{transform-style:preserve-3d;will-change:transform}
+.card.tilting{transition:transform .12s linear,box-shadow .5s var(--ease)}
+.card .glare{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 45%);mix-blend-mode:soft-light}
+.card:hover .glare{opacity:1}
+
+/* ───── MARQUEE ───── */
+.marquee{background:linear-gradient(90deg,#F6CDB3,#E9EECF,#F4D88A);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(0,0,0,.08)}
+.marquee-track{display:inline-flex;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--ff-h);font-size:1.25rem;font-weight:600;padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+.marquee span::after{content:'✦';font-size:.8rem;opacity:.6}
+.marquee span:nth-child(even){font-style:italic;font-weight:400}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ───── SECTIONS ───── */
+.wrap{max-width:1200px;margin:0 auto;padding:110px 52px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kicker::before{content:'';width:28px;height:1.5px;background:currentColor}
+h2{font-family:var(--ff-h);font-weight:600;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.015em}
+h2 em{font-style:italic;font-weight:400;color:var(--gold2)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--sand);background:var(--paper);color:var(--t2);font:inherit;font-size:.8rem;font-weight:500;padding:9px 16px;border-radius:99px;cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:linear-gradient(90deg,#F6CDB3,#E9EECF);border-color:transparent;color:var(--ink);font-weight:600}
+.chip sup{font-size:.62rem;opacity:.6;margin-left:3px}
+
+/* project grid */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 2;background:var(--paper);border-radius:22px;overflow:hidden;border:1px solid var(--sand);display:flex;flex-direction:column;text-decoration:none;color:inherit;position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.card:hover{box-shadow:0 28px 60px -20px rgba(110,80,50,.3);border-color:transparent}
+.card.wide{grid-column:span 3}
+.card.full{grid-column:span 6;flex-direction:row;background:linear-gradient(135deg,#4A382C,#3B2C22);color:#fff;border-color:transparent}
+.grid.filtered .card{grid-column:span 2}
+.grid.filtered .card.full{flex-direction:column}
+.card.hide{display:none}
+
+.cover{position:relative;margin:12px 12px 0;border-radius:14px;overflow:hidden;background:var(--c,#EEE4D6);aspect-ratio:16/10.5}
+.cover .frame{position:absolute;left:9%;right:9%;top:12%;bottom:-6%;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 18px 40px -10px rgba(60,40,25,.35);background:#fff;transition:transform .7s var(--ease)}
+.cover .frame::before{content:'';display:block;height:14px;background:#F3EBE0;border-bottom:1px solid #E5D8C6;background-image:radial-gradient(circle at 10px 7px,#E5A68A 2.5px,transparent 3px),radial-gradient(circle at 20px 7px,#EBC98F 2.5px,transparent 3px),radial-gradient(circle at 30px 7px,#B9C9A0 2.5px,transparent 3px)}
+.cover img{width:100%;height:auto;transition:transform 2.2s var(--ease)}
+.card:hover .cover .frame{transform:translateY(-4%) scale(1.02)}
+.card:hover .cover img{transform:translateY(-14%)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#fff;color:var(--gold2);box-shadow:0 4px 12px rgba(168,113,72,.2)}
+.num{position:absolute;top:8px;right:14px;z-index:2;font-family:var(--ff-h);font-style:italic;font-size:2.4rem;font-weight:400;color:rgba(62,46,35,.2);line-height:1}
+
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.title{font-family:var(--ff-h);font-weight:600;font-size:1.45rem;line-height:1.15;margin-bottom:10px;letter-spacing:-.01em}
+.wide .title{font-size:1.75rem}
+.desc{font-size:.86rem;line-height:1.75;color:var(--t2);margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tag{font-size:.68rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--cream);color:var(--t2);border:1px solid var(--sand)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;padding-top:16px;border-top:1px dashed var(--sand)}
+.go .arr{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cream);transition:.4s var(--ease)}
+.go .arr svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.card:hover .go .arr{background:var(--gold);transform:rotate(-45deg)}
+.demo{font-size:.72rem;color:var(--t3);font-weight:400}
+.demo code{font-family:ui-monospace,monospace;background:var(--cream);padding:1px 6px;border-radius:5px;color:var(--t1)}
+
+/* full-width dark feature (Wisteria) */
+.card.full .cover{flex:1.3;margin:12px;aspect-ratio:auto;min-height:340px;background:#2E221A}
+.card.full .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.card.full:hover .cover img{transform:scale(1.04)}
+.card.full .body{flex:1;padding:44px 44px 40px;justify-content:center}
+.card.full .title{font-size:2.3rem;font-style:italic;font-weight:400}
+.card.full .desc{color:rgba(255,255,255,.65)}
+.card.full .num{color:rgba(255,255,255,.25)}
+.card.full .tag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.card.full .go{border-color:rgba(255,255,255,.15)}
+.card.full .go .arr{background:rgba(255,255,255,.08)}
+.card.full:hover .go .arr{background:var(--gold);color:var(--ink)}
+.grid.filtered .card.full .cover{min-height:0;aspect-ratio:16/10.5;flex:none}
+.grid.filtered .card.full .body{padding:22px 24px 24px}
+.grid.filtered .card.full .title{font-size:1.45rem}
+
+/* ───── KEYBOARD FILTER (cream & latte macro-pad) ───── */
+.kb{--cr0:#FFFBF5;--cr1:#F7EEE2;--cr2:#ECDDC9;--cr3:#DCC7AC;--cr4:#C9AF8F;--cr5:#B39573;
+  width:min(920px,100%);margin:6px auto 64px;perspective:1400px;perspective-origin:50% 15%}
+.kb-dev{position:relative;transform:rotateX(14deg);transform-origin:50% 60%;transition:transform .6s var(--ease)}
+.kb-dev::after{content:'';position:absolute;left:6%;right:6%;bottom:-44px;height:56px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,80,50,.36),transparent);filter:blur(6px);z-index:-1}
+.kb-case{position:relative;border-radius:30px;padding:18px;background:linear-gradient(160deg,var(--cr0),var(--cr1) 35%,var(--cr2));
+  box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 rgba(150,115,80,.25),0 1px 0 var(--cr3),0 2px 0 var(--cr3),0 3px 0 var(--cr3),0 4px 0 var(--cr4),0 5px 0 var(--cr4),0 6px 0 var(--cr4),0 7px 0 var(--cr5),0 8px 0 var(--cr5),0 9px 0 var(--cr5),0 10px 0 #A6866A,0 36px 56px -24px rgba(110,80,50,.5)}
+.kb-lid{transform:perspective(1100px) rotateX(-14deg);transform-origin:50% 100%;margin:0 5%}
+.kb-screw{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E3D3BD 55%,#B39573);box-shadow:inset 0 -1px 1px rgba(80,50,20,.25)}
+.kb-screw::after{content:'';position:absolute;left:3px;right:3px;top:50%;height:1.5px;margin-top:-.75px;background:#9A7B5E;transform:rotate(35deg)}
+.kb-screw.tl{top:10px;left:10px}.kb-screw.tr{top:10px;right:10px}.kb-screw.bl{bottom:10px;left:10px}.kb-screw.br{bottom:10px;right:10px}
+.kb-screen{position:relative;border-radius:16px;padding:14px 20px 16px;text-align:left;overflow:hidden;
+  background:radial-gradient(120% 150% at 50% -30%,#6A5141,#4A382C 52%,#3B2C22);box-shadow:inset 0 4px 12px rgba(0,0,0,.5),0 1px 0 #fff,0 0 0 5px rgba(201,175,143,.35)}
+.kb-screen::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.1),transparent 42%);pointer-events:none}
+.kb-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--ff-m);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#E9CDAF}
+.kb-top .st{color:#F2B98A;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.kb-top .st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.kb-typed{font-family:var(--ff-m);font-size:clamp(.82rem,1.6vw,1rem);line-height:1.6;color:#FBF1E4;min-height:3.2em;margin-top:10px;text-shadow:0 0 10px rgba(242,185,138,.35)}
+.caret{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#F2B98A;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.kb-hinge{position:relative;height:22px;margin:-6px auto -4px;width:30%;min-width:140px;border-radius:11px;z-index:3;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 45%,rgba(90,55,25,.35)),repeating-linear-gradient(90deg,#E8C29A 0 5px,#C9966A 5px 7px,#F3DCC2 7px 9px);box-shadow:0 4px 6px rgba(110,70,40,.3)}
+.kb-well{display:flex;gap:12px;padding:14px 14px 18px;border-radius:20px;background:linear-gradient(180deg,#E2D2BC,#EFE4D5);box-shadow:inset 0 4px 10px rgba(110,80,50,.32),inset 0 -1px 0 #fff}
+.kkey{--c1:#FFFAF2;--c2:#F2E6D3;--c3:#DCC8AA;--c4:#C4AA86;--tx:#6B4F33;
+  flex:1;min-width:0;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;
+  padding:12px 13px 11px;border:0;border-radius:15px;font:inherit;color:var(--tx);cursor:pointer;text-align:left;
+  background:radial-gradient(130% 90% at 50% 0%,rgba(255,255,255,.65),transparent 55%),linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 6px rgba(90,60,30,.12),0 2px 0 var(--c3),0 4px 0 var(--c3),0 6px 0 var(--c4),0 8px 0 var(--c4),0 10px 0 var(--c4),0 18px 18px -8px rgba(90,60,35,.5);
+  transition:transform .12s ease,box-shadow .12s ease,filter .2s}
+.kkey:hover{filter:brightness(1.03);transform:translateY(-2px)}
+.kkey:active,.kkey.down,.kkey.on{transform:translateY(8px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(90,60,30,.12),0 1px 0 var(--c3),0 2px 0 var(--c4),0 6px 8px -4px rgba(90,60,35,.45)}
+.kkey.on{filter:saturate(1.15) brightness(.98)}
+.kkey:focus-visible{outline:3px solid #C9966A;outline-offset:5px}
+.kkey b{font-family:var(--ff-k);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.kkey small{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.85}
+.kkey small i{font-style:normal;opacity:.65;margin-left:4px}
+.kkey .led{position:absolute}
+.k-cream{--c1:#FFFBF4;--c2:#F5E7D3;--c3:#DCC5A6;--c4:#C2A580;--tx:#3B2A1F}
+.k-latte{--c1:#F2F5DF;--c2:#D6DFAA;--c3:#B8C27F;--c4:#98A35E;--tx:#3B2A1F}
+.k-caramel{--c1:#F9CFA8;--c2:#EFA56C;--c3:#D8834A;--c4:#B86834;--tx:#3B2A1F}
+.k-honey{--c1:#FCEFC6;--c2:#F4D88A;--c3:#DDBB5C;--c4:#BE9A3C;--tx:#3B2A1F}
+.k-blush{--c1:#FDE5D8;--c2:#F5BFA2;--c3:#E09C7A;--c4:#C27B5A;--tx:#3B2A1F}
+.k-mocha{--c1:#EDE2D3;--c2:#DCC4A6;--c3:#C2A47F;--c4:#A08460;--tx:#3B2A1F}
+.k-cocoa{--c1:#6A4C38;--c2:#4A3426;--c3:#3B2A1F;--c4:#24180F;--tx:#FFF6EA}
+.k-cocoa b{text-shadow:none}
+.kb-hint{text-align:center;font-size:.78rem;color:var(--t3);margin-top:30px}
+.kb-hint kbd{font-family:var(--ff-m);font-size:.7rem;background:#FFFBF5;border:1px solid #E2D2BC;border-bottom-width:3px;border-radius:6px;padding:1px 6px;color:#5A4232}
+@media(max-width:760px){
+  .kb{margin-bottom:48px}.kb-dev{transform:rotateX(9deg)}.kb-lid{transform:perspective(900px) rotateX(-8deg);margin:0 2%}
+  .kb-case{padding:12px;border-radius:22px}.kb-screen{padding:12px 14px;border-radius:13px}.kb-top{font-size:.56rem}.kb-typed{font-size:.78rem;min-height:4.8em}
+  .kb-well{flex-wrap:wrap;gap:9px;padding:10px 10px 14px}
+  .kkey{flex:1 1 calc((100% - 27px)/4);min-height:80px;padding:9px 10px 8px;border-radius:12px}
+  .kkey small{font-size:.52rem;letter-spacing:.02em}
+  .kb-screw{width:9px;height:9px}.kb-hint{display:none}
+}
+
+.cover .frame{transform:perspective(900px) rotateX(10deg);transform-origin:50% 100%}
+.card:hover .cover .frame{transform:perspective(900px) rotateX(0deg) translateY(-4%) scale(1.02)}
+.sec-head{flex-direction:column;align-items:center;text-align:center}
+.sec-head .kicker{justify-content:center}
+
+/* ───── ABOUT ───── */
+.about{background:var(--paper);border-block:1px solid var(--sand)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.about p{font-size:.98rem;line-height:1.9;color:var(--t2);margin-bottom:16px}
+.about p b{color:var(--t1);font-weight:600}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.skill{padding:18px;border-radius:16px;background:var(--cream);border:1px solid var(--sand)}
+.skill .ic{font-size:1.3rem;margin-bottom:8px}
+.skill b{display:block;font-size:.9rem;margin-bottom:4px}
+.skill span{font-size:.78rem;color:var(--t3);line-height:1.6}
+.quote{font-family:var(--ff-h);font-size:1.5rem;font-style:italic;line-height:1.4;color:var(--t1);padding-left:22px;border-left:3px solid;border-image:linear-gradient(#D9B48F,#E8C7A6) 1;margin:28px 0}
+
+/* ───── CONTACT ───── */
+.contact{background:linear-gradient(160deg,#E9EECF 0%,#FFF1E3 50%,#F6CDB3 100%);color:var(--ink);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 65%);left:50%;top:-40%;transform:translateX(-50%)}
+.contact .wrap{position:relative;text-align:center}
+.contact h2{color:var(--ink);margin:0 auto 46px;font-size:clamp(1.5rem,3.6vw,3.2rem)}
+.contact h2 em{display:block;white-space:nowrap}
+.contact h2 em{background:linear-gradient(90deg,#C2602C,#EE9D6B);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em .08em}
+.contact .kicker{justify-content:center;color:var(--sky2)}
+.crow{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.cc{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;padding:16px 22px 16px 16px;border-radius:18px;background:rgba(255,255,255,.65);border:1px solid #fff;box-shadow:0 10px 30px -12px rgba(110,80,50,.25);transition:.3s var(--ease)}
+.cc:hover{background:#fff;transform:translateY(-3px)}
+.cc .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#F6CDB3,#E9EECF);color:var(--ink);font-size:1.15rem}
+.cc small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+.cc b{font-size:.92rem;font-weight:600}
+footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:.74rem;padding:24px 52px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer em{font-family:var(--ff-h);color:var(--rose)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{height:440px;max-width:600px;width:100%;margin:0 auto}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card,.card.wide,.grid.filtered .card{grid-column:span 1}
+  .card.full{grid-column:span 2;flex-direction:column}
+  .card.full .cover{min-height:260px}
+  .about-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:640px){
+  nav{padding-left:16px}.nav-links a:not(.nav-cta){display:none}
+  .hero{padding:120px 16px 70px}
+  .wrap{padding:76px 16px}
+  .stage{height:330px}.stage{--pw:120px;--r:190px;--pt:-42px}.hint{display:none}
+  .sticker{display:none}
+  .stats{gap:22px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .card.full{grid-column:span 1}
+  .card.full .body{padding:24px}
+  .card.full .title{font-size:1.7rem}
+  .skills{grid-template-columns:1fr}
+  .contact h2{font-size:5.2vw}
+  footer{padding:20px 16px;justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo">Ant ✦</a>
+  <div class="nav-links">
+    <a href="#projects">ผลงาน</a>
+    <a href="#about">เกี่ยวกับ</a>
+    <a href="#contact" class="nav-cta">ติดต่อ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><i></i>AI-Powered Work Portfolio</div>
+      <h1><span class="ln"><span>Darunee</span></span><span class="ln"><span><em>Pamonata</em></span></span></h1>
+      <p class="role"><span class="w">แอ๊นท์</span> · <b>Digital Marketing</b></p>
+      <p class="lead"><span class="w">รวมผลงานระบบ</span> Dashboard <span class="w">และเครื่องมือการตลาด</span><wbr><span class="w">ที่สร้างขึ้น</span><wbr><span class="w">จากปัญหาจริง</span><wbr><span class="w">ในการทำงาน</span> <span class="w">โดยใช้</span> AI <span class="w">เป็นผู้ช่วย</span><wbr><span class="w">ออกแบบ</span><wbr><span class="w">และพัฒนา</span> <span class="w">ให้ทีมทำงาน</span><wbr><span class="w">ได้เร็วขึ้น</span><wbr><span class="w">และเห็นข้อมูล</span><wbr><span class="w">ชัดขึ้น</span></p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-gold">ดูผลงานทั้งหมด <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">ติดต่อแอ๊นท์</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>09</b><span>โปรเจกต์</span></div>
+        <div class="stat"><b>06</b><span>หมวดงาน</span></div>
+        <div class="stat"><b>100%</b><span>ใช้งานจริงในองค์กร</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <div class="ring">
+          <div class="panel" style="--i:0"><div class="face"><img src="previews/07_Digital_marketing.jpg" alt=""><span>Marketing Hub</span></div></div>
+          <div class="panel" style="--i:1"><div class="face"><img src="previews/09_ProductHub.jpg" alt=""><span>Product Hub</span></div></div>
+          <div class="panel" style="--i:2"><div class="face"><img src="previews/02_SalesDashboard.jpg" alt=""><span>Sales</span></div></div>
+          <div class="panel" style="--i:3"><div class="face"><img src="previews/01_SupplierPortal.jpg" alt=""><span>Supplier</span></div></div>
+          <div class="panel" style="--i:4"><div class="face"><img src="previews/05_CreatorDashboard.jpg" alt=""><span>Creator</span></div></div>
+          <div class="panel" style="--i:5"><div class="face"><img src="previews/08_WisteriaHollow.jpg" alt=""><span>Wisteria</span></div></div>
+          <div class="panel" style="--i:6"><div class="face"><img src="previews/03_ContentManager.jpg" alt=""><span>Content</span></div></div>
+          <div class="panel" style="--i:7"><div class="face"><img src="previews/06_InfluencerApplicationForm.jpg" alt=""><span>Application</span></div></div>
+          <div class="panel" style="--i:8"><div class="face"><img src="previews/04_InfluencerProfileForm.jpg" alt=""><span>Profile</span></div></div>
+        </div>
+        <div class="sticker"><b>New ✦</b>Marketing Hub<br>&amp; Product Hub</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Digital Marketing</span><span>Dashboard</span><span>Product Data</span><span>KOL &amp; Creator</span><span>Content Planning</span><span>Admin System</span><span>AI Workflow</span><span>Data Visualization</span>
+    <span>Digital Marketing</span><span>Dashboard</span><span>Product Data</span><span>KOL &amp; Creator</span><span>Content Planning</span><span>Admin System</span><span>AI Workflow</span><span>Data Visualization</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<main id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <div class="kicker">Selected Work</div>
+        <h2><span class="w">ผลงานที่ใช้<em>งานจริง</em></span></h2>
+      </div>
+
+    </div>
+
+    <div class="kb rv" id="kb">
+      <div class="kb-dev">
+        <div class="kb-case kb-lid">
+          <span class="kb-screw tl"></span><span class="kb-screw tr"></span><span class="kb-screw bl"></span><span class="kb-screw br"></span>
+          <div class="kb-screen" aria-live="polite">
+            <div class="kb-top"><span>PORTFOLIO / FILTER</span><span class="st" id="kbState">ALL · 9</span></div>
+            <p class="kb-typed"><span id="kbTyped">แสดงผลงานทั้งหมด 9 ระบบ เลือกหมวดจากแป้นด้านล่าง</span><span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="kb-hinge" aria-hidden="true"></div>
+        <div class="kb-case kb-deck">
+          <span class="kb-screw tl"></span><span class="kb-screw tr"></span><span class="kb-screw bl"></span><span class="kb-screw br"></span>
+          <div class="kb-well" role="group" aria-label="กรองผลงานตามหมวด">
+            <button class="kkey k-cocoa on" data-f="all" data-k="a" data-say="แสดงผลงานทั้งหมด 9 ระบบ เลือกหมวดจากแป้นด้านล่าง"><b>A</b><small>All<i>9</i></small></button>
+            <button class="kkey k-caramel" data-f="marketing" data-k="m" data-say="Marketing: Marketing Hub, Product Hub และ Content Manager"><b>M</b><small>Marketing<i>3</i></small></button>
+            <button class="kkey k-cream" data-f="product" data-k="p" data-say="Product: คลังข้อมูลสินค้าและสื่อหน้าร้าน (Product Hub)"><b>P</b><small>Product<i>1</i></small></button>
+            <button class="kkey k-latte" data-f="data" data-k="d" data-say="Data: Marketing Hub, Sales Dashboard และ Creator Dashboard"><b>D</b><small>Data<i>3</i></small></button>
+            <button class="kkey k-blush" data-f="kol" data-k="k" data-say="KOL / Creator: Influencer Profile Form, Creator Dashboard และ Influencer Application"><b>K</b><small>KOL<i>3</i></small></button>
+            <button class="kkey k-honey" data-f="system" data-k="s" data-say="Systems: Supplier Portal และ Influencer Application พร้อมหน้า Admin"><b>S</b><small>Systems<i>2</i></small></button>
+            <button class="kkey k-mocha" data-f="creative" data-k="c" data-say="Creative: Wisteria Hollow, Landing Page เชิงโต้ตอบ"><b>C</b><small>Creative<i>1</i></small></button>
+          </div>
+        </div>
+      </div>
+      <p class="kb-hint">กดแป้นเพื่อกรองผลงาน หรือพิมพ์ <kbd>A</kbd> <kbd>M</kbd> <kbd>P</kbd> <kbd>D</kbd> <kbd>K</kbd> <kbd>S</kbd> <kbd>C</kbd> บนแป้นพิมพ์</p>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- 07 -->
+      <a class="card wide rv" data-cat="marketing data" href="07_Digital%20marketing.html">
+        <span class="glare"></span><div class="cover" style="--c:#E9DCCB">
+          <span class="badge">New</span>
+          <div class="frame"><img src="previews/07_Digital_marketing.jpg" alt="ตัวอย่างหน้า Marketing Hub" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Digital Marketing</div>
+          <h3 class="title">Marketing Hub</h3>
+          <p class="desc">Workspace <span class="w">ของทีม</span> Digital Marketing <span class="w">สำหรับ</span><wbr><span class="w">ประชุมใหญ่</span> <span class="w">—</span> Dashboard <span class="w">ภาพรวม</span> <span class="w">แผนกลยุทธ์</span><wbr><span class="w">รายเดือน</span> Ads &amp; ROI <span class="w">งบยิงแอด</span> <span class="w">ปฏิทิน</span><wbr><span class="w">คอนเทนต์</span> LINE OA Competitor <span class="w">และ</span> Brand Identity <span class="w">รวมไว้</span><wbr><span class="w">ในที่เดียว</span></p>
+          <div class="tags"><span class="tag">Ads &amp; ROI</span><span class="tag">Content Calendar</span><span class="tag">Competitor</span><span class="tag">Team Workspace</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 09 -->
+      <a class="card wide rv" data-cat="product marketing" href="09_ProductHub.html">
+        <span class="glare"></span><div class="cover" style="--c:#EEE6DB">
+          <span class="badge">New</span>
+          <div class="frame"><img src="previews/09_ProductHub.jpg" alt="ตัวอย่างหน้า Product Hub" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Product</div>
+          <h3 class="title">Product Hub</h3>
+          <p class="desc"><span class="w">คลังข้อมูลสินค้า</span><wbr><span class="w">และสื่อหน้าร้าน</span> <span class="w">แยกตามแบรนด์</span> <span class="w">ระบบสปริง</span> <span class="w">และหมวดสินค้า</span> <span class="w">—</span> <span class="w">ดูขนาด</span> <span class="w">รูป</span> <span class="w">และสเปก</span><wbr><span class="w">ได้ทันที</span> <span class="w">พร้อมแจ้ง</span><wbr><span class="w">จุดที่ขนาดไม่ตรง</span> <span class="w">ให้ทีมสินค้า</span><wbr><span class="w">และทีมการตลาด</span><wbr><span class="w">ใช้ข้อมูล</span><wbr><span class="w">ชุดเดียวกัน</span></p>
+          <div class="tags"><span class="tag">Product Library</span><span class="tag">Multi-brand</span><span class="tag">Spec Check</span></div>
+          <div class="go"><span>เปิดดูระบบ <span class="demo">· demo / <code>demo1234</code></span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 01 -->
+      <a class="card rv" data-cat="system" href="01_SupplierPortal.html">
+        <span class="glare"></span><div class="cover" style="--c:#E6E6D6">
+          
+          <div class="frame"><img src="previews/01_SupplierPortal.jpg" alt="ตัวอย่างหน้า Supplier Portal" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Supplier</div>
+          <h3 class="title">Supplier Portal</h3>
+          <p class="desc"><span class="w">ซัพพลายเออร์</span><wbr><span class="w">กรอกข้อมูลเอง</span><wbr><span class="w">ผ่านฟอร์มออนไลน์</span> <span class="w">พร้อมหน้า</span> Admin Dashboard <span class="w">แบบมีรหัสผ่าน</span> <span class="w">ใช้งานง่าย</span></p>
+          <div class="tags"><span class="tag">Admin Board</span><span class="tag">Form</span><span class="tag">Database</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 02 -->
+      <a class="card rv" data-cat="data" href="02_SalesDashboard.html">
+        <span class="glare"></span><div class="cover" style="--c:#F2E6CC">
+          
+          <div class="frame"><img src="previews/02_SalesDashboard.jpg" alt="ตัวอย่างหน้า Sales Dashboard" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Data · Sales</div>
+          <h3 class="title">Sales Dashboard</h3>
+          <p class="desc"><span class="w">ดึงข้อมูลจาก</span> ZORT <span class="w">ทุกเช้า</span> <span class="w">—</span> <span class="w">ยอดขาย</span> <span class="w">สต๊อก</span> <span class="w">สินค้าขายดี</span> <span class="w">และช่วงเวลาขายดี</span><wbr><span class="w">ของแต่ละสาขา</span></p>
+          <div class="tags"><span class="tag">AI Daily</span><span class="tag">Data Viz</span><span class="tag">Multi-branch</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 03 -->
+      <a class="card rv" data-cat="marketing" href="03_ContentManager.html">
+        <span class="glare"></span><div class="cover" style="--c:#EADFD6">
+          
+          <div class="frame"><img src="previews/03_ContentManager.jpg" alt="ตัวอย่างหน้า Content Manager" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Content</div>
+          <h3 class="title">Content Manager</h3>
+          <p class="desc"><span class="w">ทีม</span> Marketing Content <span class="w">และ</span> E-Commerce <span class="w">วางแผน</span> <span class="w">ติดตาม</span> <span class="w">และจัดการคอนเทนต์</span><wbr><span class="w">ร่วมกัน</span><wbr><span class="w">ในที่เดียว</span></p>
+          <div class="tags"><span class="tag">Marketing</span><span class="tag">E-Commerce</span><span class="tag">Team Collab</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 04 -->
+      <a class="card rv" data-cat="kol" href="04_InfluencerProfileForm.html">
+        <span class="glare"></span><div class="cover" style="--c:#F3D9D3">
+          
+          <div class="frame"><img src="previews/04_InfluencerProfileForm.jpg" alt="ตัวอย่างหน้า Influencer Profile Form" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Creator Profile</div>
+          <h3 class="title">Influencer Profile Form</h3>
+          <p class="desc"><span class="w">แบบฟอร์ม</span> MBTI <span class="w">และความสนใจ</span><wbr><span class="w">ด้านคอนเทนต์</span> <span class="w">ช่วยทีมเข้าใจ</span><wbr><span class="w">สไตล์น้อง&nbsp;ๆ</span> <span class="w">เพื่อวางแผน</span><wbr><span class="w">การเติบโต</span><wbr><span class="w">ได้ตรงจุด</span></p>
+          <div class="tags"><span class="tag">MBTI</span><span class="tag">Creator</span><span class="tag">Growth Plan</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 05 -->
+      <a class="card rv" data-cat="data kol" href="05_CreatorDashboard.html">
+        <span class="glare"></span><div class="cover" style="--c:#EDE2D6">
+          
+          <div class="frame"><img src="previews/05_CreatorDashboard.jpg" alt="ตัวอย่างหน้า Creator Dashboard" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Data · Creator</div>
+          <h3 class="title">Creator Dashboard</h3>
+          <p class="desc"><span class="w">รวม</span> Engagement <span class="w">และยอดวิว</span><wbr><span class="w">ของ</span> Influencer <span class="w">แต่ละคน</span> <span class="w">เทียบ</span> OKR <span class="w">เป้าหมาย</span> <span class="w">และ</span> SKU <span class="w">ที่ได้รับ</span> <span class="w">สำหรับ</span><wbr><span class="w">ผู้บริหาร</span></p>
+          <div class="tags"><span class="tag">OKR</span><span class="tag">Engagement</span><span class="tag">SKU Link</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 06 -->
+      <a class="card rv" data-cat="kol system" href="06_InfluencerApplicationForm.html">
+        <span class="glare"></span><div class="cover" style="--c:#F1E4DA">
+          
+          <div class="frame"><img src="previews/06_InfluencerApplicationForm.jpg" alt="ตัวอย่างหน้า Influencer Application" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Recruitment</div>
+          <h3 class="title">Influencer Application</h3>
+          <p class="desc"><span class="w">ระบบรับสมัคร</span> Influencer <span class="w">พร้อมหน้า</span> Admin Dashboard <span class="w">แบบมีรหัสผ่าน</span> <span class="w">ให้ทีมดูรายชื่อ</span><wbr><span class="w">และจัดการ</span><wbr><span class="w">ได้ง่าย</span></p>
+          <div class="tags"><span class="tag">Recruitment</span><span class="tag">Admin Board</span><span class="tag">KOL</span></div>
+          <div class="go">เปิดดูระบบ <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- 08 -->
+      <a class="card full rv" data-cat="creative" href="08_WisteriaHollow.html">
+        <span class="glare"></span><div class="cover">
+          
+          <img src="previews/08_WisteriaHollow.jpg" alt="ตัวอย่างหน้า Wisteria Hollow" loading="lazy" width="1280" height="800">
+        </div>
+        <div class="body">
+          <div class="cat">Interactive · Personal</div>
+          <h3 class="title">Wisteria Hollow</h3>
+          <p class="desc">Landing Page <span class="w">เชิงโต้ตอบ</span><wbr><span class="w">ส่วนตัว</span> <span class="w">ธีมบ้านลึกลับ</span> <span class="w">พร้อมแอนิเมชัน</span><wbr><span class="w">และเสียงแอมเบียนต์</span> <span class="w">ออกแบบ</span><wbr><span class="w">เป็นทางเลือก</span><wbr><span class="w">แทน</span> Linktree <span class="w">ทั่วไป</span></p>
+          <div class="tags"><span class="tag">Interactive</span><span class="tag">Animation</span><span class="tag">Personal Project</span></div>
+          <div class="go">เปิดดูผลงาน <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <div class="kicker">About</div>
+      <h2><span class="w">สร้างระบบจาก</span><br><span class="w">ปัญหา<em>จริง</em></span></h2>
+      <p class="quote"><span class="w">“ไม่ใช่</span> Demo <span class="w">ทดลอง</span> <span class="w">—</span> <span class="w">ทำงานจริง</span> <span class="w">ใช้งาน</span><wbr><span class="w">ได้จริง”</span></p>
+    </div>
+    <div class="rv">
+      <p><span class="w">ทุกโปรเจกต์</span><wbr><span class="w">ในพอร์ตนี้</span><wbr><span class="w">เกิดจาก</span><wbr><span class="w">ความต้องการจริง</span><wbr><span class="w">ในที่ทำงาน</span> <span class="w">โดยใช้</span> <b>AI</b> <span class="w"><b>เป็นตัวช่วย</b></span><wbr><span class="w"><b>ออกแบบ</b></span><wbr><span class="w"><b>และพัฒนา</b></span> <span class="w">ตั้งแต่</span><wbr><span class="w">ระบบหลังบ้าน</span> <span class="w">ฟอร์ม</span> <span class="w">ไปจนถึง</span> Dashboard <span class="w">สำหรับ</span><wbr><span class="w">ผู้บริหาร</span></p>
+      <p><span class="w">ปัจจุบัน</span><wbr><span class="w">ทำงานตำแหน่ง</span> <b>Digital Marketing</b> <span class="w">ที่</span> <span class="w"><b>บริษัท&nbsp;ซินด้า&nbsp;(ประเทศไทย)&nbsp;จำกัด</b></span></p>
+      <p><span class="w">ก่อนหน้านี้</span><wbr><span class="w">เป็น</span> Secretary &amp; Coordinating Assistant <span class="w">ที่</span> Inspiration Design Co., Ltd. (Nineties Design) <span class="w">ดูแลงาน</span> Admin, KOL/Influencer, VM, HR, Content <span class="w">และอื่น&nbsp;ๆ</span></p>
+      <div class="skills">
+        <div class="skill"><div class="ic">📊</div><b>Data &amp; Dashboard</b><span><span class="w">สรุปยอดขาย</span> Engagement <span class="w">และ</span> KPI <span class="w">ให้อ่าน</span><wbr><span class="w">ง่าย</span></span></div>
+        <div class="skill"><div class="ic">📣</div><b>Digital Marketing</b><span><span class="w">แผนคอนเทนต์</span> Ads <span class="w">และการวิเคราะห์</span><wbr><span class="w">คู่แข่ง</span></span></div>
+        <div class="skill"><div class="ic">🤝</div><b>KOL / Creator</b><span><span class="w">รับสมัคร</span> <span class="w">โปรไฟล์</span> <span class="w">และติดตามผล</span><wbr><span class="w">น้อง&nbsp;ๆ</span></span></div>
+        <div class="skill"><div class="ic">🗂️</div><b>Systems &amp; Admin</b><span><span class="w">ฟอร์ม</span> <span class="w">ฐานข้อมูล</span> <span class="w">และระบบ</span><wbr><span class="w">หลังบ้าน</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker rv">Contact</div>
+    <h2 class="rv">พร้อมเรียนรู้พัฒนาตนเอง<em>และร่วมเป็นแรงขับเคลื่อนให้บริษัทเติบโต</em></h2>
+    <div class="crow rv">
+      <a href="tel:0611293757" class="cc"><span class="ci">📞</span><span><small>โทรศัพท์</small><b>061-129-3757</b></span></a>
+      <a href="mailto:darunee.pamo@hotmail.com" class="cc"><span class="ci">✉️</span><span><small>อีเมล</small><b>darunee.pamo@hotmail.com</b></span></a>
+      <div class="cc"><span class="ci">💬</span><span><small>LINE ID</small><b>0611293757</b></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>ดารุณี ปะโมนะตา (แอ๊นท์)</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('card')?(i%3)*.08:0)+'s';io.observe(el)});
+
+const grid=document.getElementById('grid');
+const keys=[...document.querySelectorAll('.kkey')],out=document.getElementById('kbTyped'),st=document.getElementById('kbState');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let tm=null;
+function typeOn(t){clearTimeout(tm);if(reduce){out.textContent=t;return;}out.textContent='';const ch=Array.from(t);let i=0;(function s(){out.textContent=ch.slice(0,++i).join('');if(i<ch.length)tm=setTimeout(s,16);})();}
+function pick(c){
+  keys.forEach(x=>x.classList.toggle('on',x===c));
+  const f=c.dataset.f;
+  grid.classList.toggle('filtered',f!=='all');
+  let n=0;grid.querySelectorAll('.card').forEach(card=>{
+    const show=f==='all'||card.dataset.cat.split(' ').includes(f);
+    card.classList.toggle('hide',!show);if(show){card.classList.add('in');n++;}
+  });
+  st.textContent=c.querySelector('small').firstChild.textContent.toUpperCase()+' · '+n;
+  typeOn(c.dataset.say);
+}
+keys.forEach(c=>c.addEventListener('click',()=>pick(c)));
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+  const r=document.getElementById('kb').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const k=keys.find(x=>x.dataset.k===(e.key||'').toLowerCase());if(!k)return;
+  e.preventDefault();k.classList.add('down');setTimeout(()=>{k.classList.remove('down');pick(k);},180);
+});
+
+const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine){
+  const stage=document.getElementById('stage'),hero=document.getElementById('top');
+  hero.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+    const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
+    stage.style.setProperty('--ry',(x*12)+'deg');stage.style.setProperty('--rx',(-20-y*8)+'deg');});
+  hero.addEventListener('pointerleave',()=>{stage.style.setProperty('--ry','0deg');stage.style.setProperty("--rx","-20deg")});
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      const k=c.classList.contains('full')?4:9;
+      c.classList.add('tilting');
+      c.style.transform=`translateY(-6px) rotateX(${(0.5-y)*k}deg) rotateY(${(x-0.5)*k}deg)`;
+      c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');});
+    c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform=''});
+  });
+}
+</script>
+</body>
+</html>
